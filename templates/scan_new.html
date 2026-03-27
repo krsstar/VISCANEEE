@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>VISCANE | New Scan</title>
+</head>
+<body>
+    <div class="card fade-in">
+        <div style="text-align: center;">
+            <div style="background: var(--primary-green); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+                <ion-icon name="camera-outline" style="font-size: 30px;"></ion-icon>
+            </div>
+            <h2 style="margin: 15px 0 5px;">New Scan Entry</h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px;">Save a new sugarcane assessment</p>
+        </div>
+
+        {% if error %}
+            <div class="form-error">{{ error }}</div>
+        {% endif %}
+
+        <form class="fade-in" method="POST" action="/scan/new">
+            <div class="input-wrapper">
+                <ion-icon name="leaf-outline"></ion-icon>
+                <input type="text" name="plot_name" placeholder="Plot Name (e.g., Plot #3)" required>
+            </div>
+            <div class="input-wrapper">
+                <ion-icon name="stats-chart-outline"></ion-icon>
+                <input type="number" name="maturity_pct" placeholder="Maturity Percentage (0-100)" min="0" max="100" required>
+            </div>
+            <div class="input-wrapper">
+                <ion-icon name="ribbon-outline"></ion-icon>
+                <input type="text" name="grade" placeholder="Grade (A, B, or C)" required>
+            </div>
+            <div class="input-wrapper">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <input type="text" name="status" placeholder="Status (ready, monitor, healthy)" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Save Scan
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/homepage" style="color: rgba(255,255,255,0.5); font-size: 12px; text-decoration: none;">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
